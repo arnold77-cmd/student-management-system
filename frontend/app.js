@@ -583,3 +583,7 @@ function handleSearch() {
 document.addEventListener('DOMContentLoaded', () => {
   loadStudents();
 });
+
+const cors = require("cors");
+
+app.use(cors());
