@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern, professional Student Management System dashboard to manage student records efficiently." />
+  <title>EduTrack — Student Management System</title>
+
+  <!-- Google Fonts: Inter for premium SaaS feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== TOAST NOTIFICATION CONTAINER ===================== -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" role="banner">
+    <div class="navbar-inner">
+      <!-- Logo & Brand -->
+      <div class="navbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <span class="brand-name">EduTrack</span>
+        <span class="brand-badge">v1.0</span>
+      </div>
+
+      <!-- Nav Status Pill -->
+      <div class="navbar-status">
+        <span class="status-dot" id="api-status-dot" aria-hidden="true"></span>
+        <span class="status-label" id="api-status-label">Connecting…</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="main-content" role="main">
+
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="page-header-text">
+        <h1 class="page-title">Student Dashboard</h1>
+        <p class="page-subtitle">Manage, search, and track student records in real time.</p>
+      </div>
+      <div class="page-header-meta">
+        <span class="last-updated" id="last-updated-label">—</span>
+      </div>
+    </header>
+
+    <!-- ===================== STATS CARDS ===================== -->
+    <section class="stats-grid" aria-label="Dashboard statistics">
+
+      <div class="stat-card" id="stat-total">
+        <div class="stat-icon-wrap stat-icon-indigo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Total Students</p>
+          <p class="stat-value" id="stat-total-val">—</p>
+        </div>
+        <div class="stat-trend" aria-hidden="true">
+          <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+            <polyline points="0,28 12,18 24,22 36,10 48,4" stroke="#6366F1" stroke-width="2" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card" id="stat-depts">
+        <div class="stat-icon-wrap stat-icon-emerald" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Departments</p>
+          <p class="stat-value" id="stat-depts-val">—</p>
+        </div>
+        <div class="stat-trend" aria-hidden="true">
+          <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+            <polyline points="0,20 12,14 24,16 36,8 48,6" stroke="#10B981" stroke-width="2" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card" id="stat-age">
+        <div class="stat-icon-wrap stat-icon-amber" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <p class="stat-label">Average Age</p>
+          <p class="stat-value" id="stat-age-val">—</p>
+        </div>
+        <div class="stat-trend" aria-hidden="true">
+          <svg width="48" height="28" viewBox="0 0 48 28" fill="none">
+            <polyline points="0,22 12,16 24,18 36,12 48,10" stroke="#F59E0B" stroke-width="2" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================== ADD STUDENT FORM ===================== -->
+    <section class="form-section" aria-labelledby="form-section-title">
+      <div class="section-card">
+        <div class="section-card-header">
+          <h2 class="section-card-title" id="form-section-title">
+            <span id="form-mode-icon" aria-hidden="true">✦</span>
+            <span id="form-mode-label">Add New Student</span>
+          </h2>
+          <button class="btn-ghost" id="cancel-edit-btn" onclick="cancelEdit()" style="display:none;" aria-label="Cancel editing">
+            Cancel
+          </button>
+        </div>
+
+        <form id="student-form" class="student-form" onsubmit="handleFormSubmit(event)" novalidate>
+          <div class="form-grid">
+
+            <!-- Name Field -->
+            <div class="form-group">
+              <label class="form-label" for="input-name">Full Name</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="input-name"
+                  class="form-input"
+                  placeholder="e.g. Alex Johnson"
+                  autocomplete="off"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="form-error" id="error-name" role="alert"></span>
+            </div>
+
+            <!-- Age Field -->
+            <div class="form-group">
+              <label class="form-label" for="input-age">Age</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                <input
+                  type="number"
+                  id="input-age"
+                  class="form-input"
+                  placeholder="e.g. 21"
+                  min="5"
+                  max="100"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="form-error" id="error-age" role="alert"></span>
+            </div>
+
+            <!-- Department Field -->
+            <div class="form-group">
+              <label class="form-label" for="input-department">Department</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="input-department"
+                  class="form-input"
+                  placeholder="e.g. Computer Science"
+                  autocomplete="off"
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <span class="form-error" id="error-department" role="alert"></span>
+            </div>
+
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span class="btn-spinner" id="form-spinner" style="display:none;" aria-hidden="true"></span>
+            <span id="submit-btn-text">Add Student</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== STUDENTS TABLE ===================== -->
+    <section class="table-section" aria-labelledby="table-section-title">
+      <div class="section-card">
+
+        <!-- Table Header: Title + Search -->
+        <div class="section-card-header table-header-row">
+          <h2 class="section-card-title" id="table-section-title">Student Records</h2>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search students…"
+              oninput="handleSearch()"
+              aria-label="Search students"
+            />
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-overlay" id="table-loading" role="status" aria-label="Loading students">
+          <div class="loading-ring"></div>
+          <p class="loading-text">Fetching students…</p>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" style="display:none;" role="status">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="empty-title" id="empty-title">No students found</h3>
+          <p class="empty-subtitle" id="empty-subtitle">Add your first student using the form above.</p>
+        </div>
+
+        <!-- Students Grid -->
+        <div class="students-grid" id="students-grid" role="list" aria-label="Student records" style="display:none;"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" role="contentinfo">
+    <p>EduTrack &copy; 2025 &mdash; Built with care &amp; precision.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
