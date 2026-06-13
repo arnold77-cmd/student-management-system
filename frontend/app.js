@@ -21,8 +21,7 @@
 
 /* ── 1. CONSTANTS & STATE ── */
 
-const API_BASE = 'http://localhost:5000/api/students';
-
+const API_URL = "https://student-management-system-u8zl.onrender.com/api/students";
 // Application state
 const state = {
   students: [],       // All students from the server
