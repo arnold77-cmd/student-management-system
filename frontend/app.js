@@ -191,7 +191,7 @@ async function loadStudents() {
   setApiStatus('loading');
 
   try {
-    const response = await fetch(API_BASE);
+    const response = await fetch(API_URL);
 
     if (!response.ok) throw new Error(`Server responded with ${response.status}`);
 
@@ -413,7 +413,7 @@ async function addStudent(data) {
   setFormLoading(true);
 
   try {
-    const response = await fetch(API_BASE, {
+    const response = await fetch(API_URL, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify(data),
@@ -446,7 +446,7 @@ async function updateStudent(id, data) {
   setFormLoading(true);
 
   try {
-    const response = await fetch(`${API_BASE}/${id}`, {
+    const response = await fetch(`${API_URL}/${id}`, {
       method:  'PUT',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify(data),
@@ -482,7 +482,7 @@ async function deleteStudent(id, name) {
   if (!confirmed) return;
 
   try {
-    const response = await fetch(`${API_BASE}/${id}`, { method: 'DELETE' });
+    const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
 
     if (!response.ok) {
       const errData = await response.json().catch(() => ({}));
@@ -583,7 +583,3 @@ function handleSearch() {
 document.addEventListener('DOMContentLoaded', () => {
   loadStudents();
 });
-
-const cors = require("cors");
-
-app.use(cors());
